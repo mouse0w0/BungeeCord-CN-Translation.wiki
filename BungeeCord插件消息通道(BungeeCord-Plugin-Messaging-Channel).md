@@ -65,7 +65,7 @@ public class MyPlugin extends JavaPlugin implements PluginMessageListener {
 
   // 如果你不关心玩家是谁，可以使用下面的代码
   // Player player = Iterables.getFirst(Bukkit.getOnlinePlayers(), null);
-  // 或者，你想指定一个玩家
+  // 或者，你希望指定一个玩家接收消息
   Player player = Bukkit.getPlayerExact("Example");
 
   player.sendPluginMessage(this, "BungeeCord", out.toByteArray());
