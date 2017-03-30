@@ -1,6 +1,6 @@
-# BungeeCord 插件消息通道
+# BungeeCord 插件消息频道
 
-本教程讲解 Bukkit 和 BungeeCord 的插件消息通道（Plugin Messaging Channel）的使用。该通道允许 BungeeCord 和其他服务器的插件通过连接该通道进行交流。    
+本教程讲解 Bukkit 和 BungeeCord 的插件消息频道（Plugin Messaging Channel）的使用。该频道允许 BungeeCord 和其他服务器的插件通过连接该频道进行交流。    
 原文地址:https://www.spigotmc.org/wiki/bukkit-bungee-plugin-messaging-channel/
 ## 目录
 - 插件消息（Plugin message）是什么?
