@@ -32,8 +32,7 @@ BungeeCord 暴露了一个叫 "BungeeCord" 的插件频道在后端/Bukkit 服�
 
 使用 BungeeCord 插件频道之前，你需要在 Bukkit 的 Messenger 注册它。通俗的说，你需要告诉 Bukkit "嘿，我想使用这个频道。"我们也需要告诉 Bukkit 当它收到来自频道 "BungeeCord" 的消息时调用的方法。这是一个简单的插件例子:
 
-```
-
+```java
 public class MyPlugin extends JavaPlugin implements PluginMessageListener {
   @Override
   public void onEnable() {
@@ -58,7 +57,7 @@ public class MyPlugin extends JavaPlugin implements PluginMessageListener {
 
  
 发送插件消息是非常简单的:
-```
+```java
   ByteArrayDataOutput out = ByteStreams.newDataOutput();
   out.writeUTF("Subchannel");
   out.writeUTF("Argument");
@@ -83,7 +82,7 @@ public class MyPlugin extends JavaPlugin implements PluginMessageListener {
 你希望传送的玩家
 
 ### 发送例子
-```
+```java
 out.writeUTF("Connect");
 out.writeUTF("pvp");
 ```
@@ -103,7 +102,7 @@ out.writeUTF("pvp");
 任何玩家
 
 ### 发送例子
-```
+```java
 out.writeUTF("ConnectOther");
 out.writeUTF("roblabla");
 out.writeUTF("pvp");
@@ -121,12 +120,12 @@ out.writeUTF("pvp");
 你希望获取IP的玩家
 
 ### 例子
-```
+```java
 out.writeUTF("IP");
 ```
 
 ### 返回
-```
+```java
 String ip = in.readUTF();
 int port = in.readInt();
 ```
@@ -141,12 +140,12 @@ int port = in.readInt();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("PlayerCount");
 out.writeUTF("pvp");
 ```
 ### 返回
-```
+```java
 String server = in.readUTF(); // Name of server, as given in the arguments
 int playercount = in.readInt();
 ```
@@ -161,12 +160,12 @@ int playercount = in.readInt();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("PlayerList");
 out.writeUTF("pvp");
 ```
 ### 返回
-```
+```java
 String server = in.readUTF(); // The name of the server you got the player list of, as given in args.
 String[] playerList = in.readUTF().split(", ");
 ```
@@ -181,12 +180,12 @@ String[] playerList = in.readUTF().split(", ");
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("GetServers");
 ```
 
 ### 返回
-```
+```java
 String[] serverList = in.readUTF().split(", ");
 ```
 
@@ -201,7 +200,7 @@ String[] serverList = in.readUTF().split(", ");
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("Message");
 out.writeUTF("roblabla");
 out.writeUTF(ChatColor.RED + "Congrats, you just won 1$!");
@@ -220,12 +219,12 @@ out.writeUTF(ChatColor.RED + "Congrats, you just won 1$!");
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("GetServer");
 ```
 
 ### 返回
-```
+```java
 String servername = in.readUTF();
 ```
 
@@ -243,7 +242,7 @@ String servername = in.readUTF();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("Forward"); // So BungeeCord knows to forward it
 out.writeUTF("ALL");
 out.writeUTF("MyChannel"); // The channel name to check if this your data
@@ -258,7 +257,7 @@ out.write(msgbytes.toByteArray());
 ```
 
 ### 返回
-```
+```java
 String subChannel = in.readUTF();
 short len = in.readShort();
 byte[] msgbytes = new byte[len];
@@ -282,7 +281,7 @@ short somenumber = msgin.readShort();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("ForwardToPlayer");
 out.writeUTF("md_5");
 out.writeUTF("MyChannel");
@@ -297,7 +296,7 @@ out.write(msgbytes.toByteArray());
 ```
 
 ### 返回
-```
+```java
 String subChannel = in.readUTF();
 short len = in.readShort();
 byte[] msgbytes = new byte[len];
@@ -318,12 +317,12 @@ short somenumber = msgin.readShort();
 需要获取UUID的玩家
 
 ### 例子
-```
+```java
 out.writeUTF("UUID");
 ```
 
 ### 返回
-```
+```java
 String uuid = in.readUTF();
 ```
 
@@ -337,13 +336,13 @@ String uuid = in.readUTF();
 发送者（译注：原文如此，可能是任何玩家）
 
 ### 例子
-```
+```java
 out.writeUTF("UUIDOther");
 out.writeUTF("Notch");
 ```
 
 ### 返回
-```
+```java
 String playerName = in.readUTF();
 String uuid = in.readUTF();
 ```
@@ -358,13 +357,13 @@ String uuid = in.readUTF();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("ServerIP");
 out.writeUTF("lobby");
 ```
 
 ### 返回
-```
+```java
 String serverName = in.readUTF();
 String ip = in.readUTF();
 int port = in.readUnsignedShort();
@@ -381,7 +380,7 @@ int port = in.readUnsignedShort();
 任何玩家
 
 ### 例子
-```
+```java
 out.writeUTF("KickPlayer");
 out.writeUTF("Notch");
 out.writeUTF("You were kicked from the server");
