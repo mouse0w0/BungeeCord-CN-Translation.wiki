@@ -11,14 +11,14 @@ BungeeCord 有着丰富的事件（Event） API，类似于Bukkit的事件系统
 要使用 BungeeCord 的事件系统，需要在你的项目中创建一个新的类。你可以为这个类取任何你喜欢的名字，但在本教程中我们暂且取名为"Events.java"。
 
 如果你创建了一个你希望作为监听器的类，你就必须实现 BungeeCord 中的 Listener 类。代码看起来应该是这样的: 
-```
+```java
 public class Events implements Listener
 ```
 
 如果你在你的类中实现了 Listener，你就可以在启动监听所有的 BungeeCord 事件([点击查看所有事件列表](http://ci.md-5.net/job/BungeeCord/ws/api/target/apidocs/net/md_5/bungee/api/event/package-frame.html))。
 
 举个例子，我们使用 BungeeCord 的 PostLoginEvent（登录后事件）。让我们来添加我们的第一个监听器吧:
-```
+```java
 public class Events implements Listener {
 
     @EventHandler
@@ -28,7 +28,7 @@ public class Events implements Listener {
 }
 ```
 PostLoginEvent（登录后事件）发生在每一次玩家（ProxiedPlayer）成功地通过身份验证并即将连接到一个服务器时。在我们的监听器中，我们可以发送一条信息告诉当前在线的所有玩家，有一个玩家加入了Bungee群组，例如:
-```
+```java
 public class Events implements Listener {
 
     @EventHandler
@@ -41,7 +41,7 @@ public class Events implements Listener {
 }
 ```
 当你完成了你的监听器类，你必须在你的插件主类注册该监听器。举个例子:
-```
+```java
 public class Main extends Plugin {
     @Override
     public void onEnable() {
@@ -55,7 +55,7 @@ public class Main extends Plugin {
 
 要创建一个自定义的 BungeeCord 事件，需要创建一个类。我们可以命名为 MyAwesomeEvent，但是你可以给它取任何名字，这个类应该继承 Event。接下来添加一些属性来方便你的监听器使用。作为例子，我们将创建这个类:
 
-```
+```java
 public class MyAwesomeEvent extends Event {
   private final String message;
 
@@ -70,7 +70,7 @@ public class MyAwesomeEvent extends Event {
 ```
 接下来发出事件，这很简单:
 
-```
+```java
 getProxy().getPluginManager().callEvent(new MyAwesomeEvent("I'm awesome!"));
 ```
 你现在可以使用上一节中的监听器监听 MyAwesomeEvent 了。
