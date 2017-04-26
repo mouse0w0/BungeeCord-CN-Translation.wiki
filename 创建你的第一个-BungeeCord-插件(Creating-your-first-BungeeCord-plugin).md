@@ -102,7 +102,7 @@ author: username
 如果 plugin.yml 已经由 Bukkit 载入了，你也可以创建一个 bungee.yml 文件。
 
 ## 编译
-我们即将完成插件的制作了。现在是编译插件的时候了。展开右边的 Maven Projects 面板（如果你没有看到它，点击 View 然后点击 Tool Buttons）， 展开你的项目，展开 Lifecycle，双击 clean，然后双击 package。Maven 将会马上编译你的项目。现在， 打开你的项目文件夹，然后在 target 看到你的插件。把它安装在你的 BungeeCord 然后启动它。如果有一行显示类似于 "[INFO] Enabled plugin TestPlugin version 1.0 by username" 的信息，那么它就已经运了，现在你已经创建了你的第一个 BungeeCord 插件！若要重新编译它，重复这些操作。
+我们即将完成插件的制作了。现在是编译插件的时候了。展开右边的 Maven Projects 面板（如果你没有看到它，点击 View 然后点击 Tool Buttons）， 展开你的项目，展开 Lifecycle，双击 clean，然后双击 package。Maven 将会马上编译你的项目。现在， 打开你的项目文件夹，然后在 target 看到你的插件。把它安装在你的 BungeeCord 然后启动它。如果有一行显示类似于 "[INFO] Enabled plugin TestPlugin version 1.0 by username" 的信息，那么它就已经运行了，现在你已经创建了你的第一个 BungeeCord 插件！若要重新编译它，重复这些操作。
 
 ## 关于 Bukkit 开发者
 如果你是 Bukkit 开发者，所有东西你似乎非常熟悉，这是因为 BungeeCord API 很大程度上受 Bukkit API 的影响。许多概念（EventHandler 和 Scheduler）保持不变，一些类和方法名称也是相同的。
