@@ -23,7 +23,7 @@
 
 在 GroupId 中，输入你的 Java 包名 （例如 me.username）。在 ArtifactId 中， 输入你的插件名称（接下来我们使用 TestPlugin 作为例子）。暂时不用理会 Version，点击下一步（Next）。将你的项目名称更改为你的插件名称，然后点击 "完成（Finish）"。
 
-IDE将会打开一个名为 pom.xml 的文件。现在我们要添加一些内容到其中。在 </project> 之前添加以下内容：
+IDE将会打开一个名为 pom.xml 的文件。现在我们要添加一些内容到其中。在 `</project>` 之前添加以下内容：
 
 ```xml
     <repositories>
