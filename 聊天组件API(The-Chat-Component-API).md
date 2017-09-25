@@ -1,6 +1,8 @@
 # 聊天组件 API
 使用 BungeeCord 聊天 API 构建消息
 
+[Chat API Javadoc](https://ci.md-5.net/job/BungeeCord/ws/chat/target/apidocs/overview-summary.html)
+
 ## 目录
 - 基础
 - 颜色与格式
