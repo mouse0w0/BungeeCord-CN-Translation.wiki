@@ -107,7 +107,7 @@ Action.SUGGEST_COMMAND //在用户的输入框设置文字
 Action.CHANGE_PAGE //改变书本的页码
 ```
 ### 悬浮事件动作
-当用户悬浮在消息上时，这些动作将会执行：
+当用户鼠标指针悬浮在消息上时，这些动作将会执行：
 ```
 Action.SHOW_TEXT //显示一个文本
 
